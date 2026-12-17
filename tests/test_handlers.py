@@ -9,18 +9,18 @@ from homeassistant.helpers.template import Template
 from homeassistant.util.decorator import Registry
 import pytest
 
-from custom_components.yandex_smart_home import DOMAIN, YandexSmartHome, handlers
-from custom_components.yandex_smart_home.capability_onoff import OnOffCapability
-from custom_components.yandex_smart_home.capability_toggle import StateToggleCapability
-from custom_components.yandex_smart_home.const import (
+from custom_components.yandex_smart_home_fixed import DOMAIN, YandexSmartHome, handlers
+from custom_components.yandex_smart_home_fixed.capability_onoff import OnOffCapability
+from custom_components.yandex_smart_home_fixed.capability_toggle import StateToggleCapability
+from custom_components.yandex_smart_home_fixed.const import (
     CONF_ENTITY_CUSTOM_RANGES,
     CONF_ENTITY_PROPERTIES,
     CONF_ENTITY_PROPERTY_TYPE,
     CONF_ENTITY_PROPERTY_VALUE_TEMPLATE,
     EVENT_DEVICE_ACTION,
 )
-from custom_components.yandex_smart_home.helpers import APIError, RequestData, SmartHomePlatform
-from custom_components.yandex_smart_home.schema import (
+from custom_components.yandex_smart_home_fixed.helpers import APIError, RequestData, SmartHomePlatform
+from custom_components.yandex_smart_home_fixed.schema import (
     CapabilityInstanceActionResultValue,
     CapabilityType,
     GetStreamInstanceActionResultValue,
@@ -60,7 +60,7 @@ async def test_handle_request(hass: HomeAssistant, request_data: RequestData, ca
     async def none(*_: Any, **__: Any) -> None:
         return None
 
-    with patch("custom_components.yandex_smart_home.handlers.HANDLERS", r):
+    with patch("custom_components.yandex_smart_home_fixed.handlers.HANDLERS", r):
         assert (await handlers.async_handle_request(hass, request_data, "missing", "")).as_dict() == {
             "request_id": REQ_ID,
         }
@@ -287,7 +287,7 @@ async def test_handler_devices_action(
     hass.bus.async_listen(EVENT_DEVICE_ACTION, device_action_event)
 
     with patch(
-        "custom_components.yandex_smart_home.device.STATE_CAPABILITIES_REGISTRY",
+        "custom_components.yandex_smart_home_fixed.device.STATE_CAPABILITIES_REGISTRY",
         [MockCapabilityA, MockCapabilityReturnState, MockCapabilityFail],
     ):
         payload = json.dumps(
@@ -548,7 +548,7 @@ async def test_handler_devices_action_error_template(hass: HomeAssistant, caplog
     hass.states.async_set(switch.entity_id, switch.state, switch.attributes)
 
     with patch(
-        "custom_components.yandex_smart_home.device.STATE_CAPABILITIES_REGISTRY",
+        "custom_components.yandex_smart_home_fixed.device.STATE_CAPABILITIES_REGISTRY",
         [MockCapabilityA, MockCapabilityB, MockCapabilityC],
     ):
         payload = json.dumps(

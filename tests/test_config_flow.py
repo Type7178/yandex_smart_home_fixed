@@ -24,8 +24,8 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 from pytest_homeassistant_custom_component.typing import ClientSessionGenerator
 
-from custom_components.yandex_smart_home import YandexSmartHome, cloud
-from custom_components.yandex_smart_home.config_flow import (
+from custom_components.yandex_smart_home_fixed import YandexSmartHome, cloud
+from custom_components.yandex_smart_home_fixed.config_flow import (
     APPS_URLS,
     DOMAIN,
     VK_SKILL_URLS,
@@ -33,7 +33,7 @@ from custom_components.yandex_smart_home.config_flow import (
     ConfigFlowHandler,
     async_config_entry_title,
 )
-from custom_components.yandex_smart_home.const import (
+from custom_components.yandex_smart_home_fixed.const import (
     CLOUD_BASE_URL,
     CONF_CLOUD_INSTANCE,
     CONF_CLOUD_INSTANCE_CONNECTION_TOKEN,
@@ -51,8 +51,8 @@ from custom_components.yandex_smart_home.const import (
     ConnectionType,
     EntityFilterSource,
 )
-from custom_components.yandex_smart_home.helpers import SmartHomePlatform
-from custom_components.yandex_smart_home.http import YandexSmartHomeUnauthorizedView
+from custom_components.yandex_smart_home_fixed.helpers import SmartHomePlatform
+from custom_components.yandex_smart_home_fixed.http import YandexSmartHomeUnauthorizedView
 
 from . import test_cloud
 
@@ -1563,7 +1563,7 @@ async def test_options_flow_maintenance_cloud(hass: HomeAssistant, connection_ty
         hass, data={CONF_CONNECTION_TYPE: connection_type, CONF_LINKED_PLATFORMS: ["foo"]}
     )
     config_entry.add_to_hass(hass)
-    with patch("custom_components.yandex_smart_home.entry_data.ConfigEntryData._async_setup_cloud_connection"):
+    with patch("custom_components.yandex_smart_home_fixed.entry_data.ConfigEntryData._async_setup_cloud_connection"):
         await hass.config_entries.async_setup(config_entry.entry_id)
     await hass.async_block_till_done()
 
@@ -1576,7 +1576,7 @@ async def test_options_flow_maintenance_cloud(hass: HomeAssistant, connection_ty
     ]
 
     assert config_entry.data[CONF_LINKED_PLATFORMS] == ["foo"]
-    with patch("custom_components.yandex_smart_home.entry_data.ConfigEntryData._async_setup_cloud_connection"):
+    with patch("custom_components.yandex_smart_home_fixed.entry_data.ConfigEntryData._async_setup_cloud_connection"):
         result_uap = await hass.config_entries.options.async_configure(
             result["flow_id"], user_input={"unlink_all_platforms": True}
         )

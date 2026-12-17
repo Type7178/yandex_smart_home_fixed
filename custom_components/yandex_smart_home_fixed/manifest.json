@@ -1,5 +1,5 @@
 {
-  "domain": "yandex_smart_home",
+  "domain": "yandex_smart_home_fixed",
   "name": "Yandex Smart Home",
   "after_dependencies": ["local_calendar"],
   "codeowners": ["@dext0r"],

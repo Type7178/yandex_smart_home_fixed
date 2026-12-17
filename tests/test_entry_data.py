@@ -7,10 +7,10 @@ from homeassistant.helpers import entity_registry as er, issue_registry as ir
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.yandex_smart_home import DOMAIN, YandexSmartHome
-from custom_components.yandex_smart_home.capability_toggle import BacklightCapability
-from custom_components.yandex_smart_home.config_flow import ConfigFlowHandler
-from custom_components.yandex_smart_home.const import (
+from custom_components.yandex_smart_home_fixed import DOMAIN, YandexSmartHome
+from custom_components.yandex_smart_home_fixed.capability_toggle import BacklightCapability
+from custom_components.yandex_smart_home_fixed.config_flow import ConfigFlowHandler
+from custom_components.yandex_smart_home_fixed.const import (
     CONF_CONNECTION_TYPE,
     CONF_ENTITY_CUSTOM_CAPABILITY_STATE_ENTITY_ID,
     CONF_ENTITY_CUSTOM_TOGGLES,
@@ -24,13 +24,13 @@ from custom_components.yandex_smart_home.const import (
     ConnectionType,
     EntityFilterSource,
 )
-from custom_components.yandex_smart_home.entry_data import ConfigEntryData
-from custom_components.yandex_smart_home.helpers import APIError, SmartHomePlatform
-from custom_components.yandex_smart_home.property_custom import (
+from custom_components.yandex_smart_home_fixed.entry_data import ConfigEntryData
+from custom_components.yandex_smart_home_fixed.helpers import APIError, SmartHomePlatform
+from custom_components.yandex_smart_home_fixed.property_custom import (
     ButtonPressEventPlatformCustomProperty,
     MotionEventPlatformCustomProperty,
 )
-from custom_components.yandex_smart_home.schema import ResponseCode
+from custom_components.yandex_smart_home_fixed.schema import ResponseCode
 from tests.test_device import (
     CONF_BACKLIGHT_ENTITY_ID,
     CONF_ENTITY_PROPERTIES,
@@ -82,7 +82,7 @@ def test_entry_data_trackable_templates(hass: HomeAssistant, caplog: pytest.LogC
     )
 
     with patch(
-        "custom_components.yandex_smart_home.entry_data.get_custom_capability",
+        "custom_components.yandex_smart_home_fixed.entry_data.get_custom_capability",
         side_effect=APIError(ResponseCode.INTERNAL_ERROR, "foo"),
     ):
         assert entry_data._get_trackable_templates() == {}

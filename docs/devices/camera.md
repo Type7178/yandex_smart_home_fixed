@@ -50,5 +50,5 @@
         homeassistant.components.http: debug
         homeassistant.components.camera: debug
         homeassistant.components.stream: debug
-        custom_components.yandex_smart_home: debug
+        custom_components.yandex_smart_home_fixed: debug
     ```

@@ -53,10 +53,10 @@ from homeassistant.core import DOMAIN as HA_DOMAIN, Context, HomeAssistant, Stat
 import pytest
 from pytest_homeassistant_custom_component.common import async_mock_service
 
-from custom_components.yandex_smart_home.capability_onoff import OnOffCapability
-from custom_components.yandex_smart_home.const import CONF_SPLIT_ON_OFF, CONF_STATE_UNKNOWN, CONF_TURN_OFF, CONF_TURN_ON
-from custom_components.yandex_smart_home.helpers import ActionNotAllowedError, APIError
-from custom_components.yandex_smart_home.schema import (
+from custom_components.yandex_smart_home_fixed.capability_onoff import OnOffCapability
+from custom_components.yandex_smart_home_fixed.const import CONF_SPLIT_ON_OFF, CONF_STATE_UNKNOWN, CONF_TURN_OFF, CONF_TURN_ON
+from custom_components.yandex_smart_home_fixed.helpers import ActionNotAllowedError, APIError
+from custom_components.yandex_smart_home_fixed.schema import (
     CapabilityType,
     OnOffCapabilityInstance,
     OnOffCapabilityInstanceActionState,

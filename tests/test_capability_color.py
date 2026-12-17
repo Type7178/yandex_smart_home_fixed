@@ -26,18 +26,18 @@ from homeassistant.util.color import RGBColor
 import pytest
 from pytest_homeassistant_custom_component.common import async_mock_service
 
-from custom_components.yandex_smart_home.capability_color import (
+from custom_components.yandex_smart_home_fixed.capability_color import (
     ColorSceneCapability,
     ColorSceneStateCapability,
     ColorSettingCapability,
     ColorTemperatureCapability,
     RGBColorCapability,
 )
-from custom_components.yandex_smart_home.color import ColorConverter, ColorName, rgb_to_int
-from custom_components.yandex_smart_home.const import CONF_COLOR_PROFILE, CONF_ENTITY_MODE_MAP, DOCS_URL
-from custom_components.yandex_smart_home.entry_data import ConfigEntryData
-from custom_components.yandex_smart_home.helpers import APIError
-from custom_components.yandex_smart_home.schema import (
+from custom_components.yandex_smart_home_fixed.color import ColorConverter, ColorName, rgb_to_int
+from custom_components.yandex_smart_home_fixed.const import CONF_COLOR_PROFILE, CONF_ENTITY_MODE_MAP, DOCS_URL
+from custom_components.yandex_smart_home_fixed.entry_data import ConfigEntryData
+from custom_components.yandex_smart_home_fixed.helpers import APIError
+from custom_components.yandex_smart_home_fixed.schema import (
     CapabilityType,
     ColorScene,
     ColorSettingCapabilityInstance,

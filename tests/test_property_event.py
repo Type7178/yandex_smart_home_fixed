@@ -5,8 +5,8 @@ from homeassistant.const import ATTR_DEVICE_CLASS, CONF_DEVICE_CLASS, STATE_OFF,
 from homeassistant.core import HomeAssistant, State
 import pytest
 
-from custom_components.yandex_smart_home.const import CONF_ENTITY_EVENT_MAP
-from custom_components.yandex_smart_home.schema import EventPropertyInstance, PropertyType
+from custom_components.yandex_smart_home_fixed.const import CONF_ENTITY_EVENT_MAP
+from custom_components.yandex_smart_home_fixed.schema import EventPropertyInstance, PropertyType
 
 from . import MockConfigEntryData
 from .test_property import assert_no_properties, get_exact_one_property

@@ -13,9 +13,9 @@ import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry, MockUser
 from pytest_homeassistant_custom_component.typing import ClientSessionGenerator
 
-from custom_components.yandex_smart_home import DOMAIN
-from custom_components.yandex_smart_home.config_flow import ConfigFlowHandler
-from custom_components.yandex_smart_home.const import (
+from custom_components.yandex_smart_home_fixed import DOMAIN
+from custom_components.yandex_smart_home_fixed.config_flow import ConfigFlowHandler
+from custom_components.yandex_smart_home_fixed.const import (
     CONF_CONNECTION_TYPE,
     CONF_FILTER,
     CONF_FILTER_SOURCE,
@@ -24,7 +24,7 @@ from custom_components.yandex_smart_home.const import (
     ConnectionType,
     EntityFilterSource,
 )
-from custom_components.yandex_smart_home.helpers import SmartHomePlatform
+from custom_components.yandex_smart_home_fixed.helpers import SmartHomePlatform
 
 from . import REQ_ID
 
@@ -46,10 +46,10 @@ async def test_http_anonymous_views(
     hass_platform_direct: HomeAssistant, aiohttp_client: ClientSessionGenerator
 ) -> None:
     http_client = await aiohttp_client(hass_platform_direct.http.app)
-    response = await http_client.head("/api/yandex_smart_home/v1.0")
+    response = await http_client.head("/api/yandex_smart_home_fixed/v1.0")
     assert response.status == HTTPStatus.OK
 
-    response = await http_client.get("/api/yandex_smart_home/v1.0/ping")
+    response = await http_client.get("/api/yandex_smart_home_fixed/v1.0/ping")
     assert response.status == HTTPStatus.OK
     assert await response.text() == "Yandex Smart Home"
 
@@ -57,14 +57,14 @@ async def test_http_anonymous_views(
 async def test_http_unauthorized(hass_platform_direct: HomeAssistant, aiohttp_client: ClientSessionGenerator) -> None:
     http_client = await aiohttp_client(hass_platform_direct.http.app)
 
-    response = await http_client.get("/api/yandex_smart_home/v1.0/user/unlink")
+    response = await http_client.get("/api/yandex_smart_home_fixed/v1.0/user/unlink")
     assert response.status == HTTPStatus.UNAUTHORIZED
 
 
 @pytest.mark.usefixtures("hass_platform_direct")
 async def test_http_unknown_platform(hass_client: ClientSessionGenerator, caplog: pytest.LogCaptureFixture) -> None:
     http_client = await hass_client()
-    response = await http_client.post("/api/yandex_smart_home/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
+    response = await http_client.post("/api/yandex_smart_home_fixed/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
     assert response.status == HTTPStatus.SERVICE_UNAVAILABLE
     assert caplog.messages[-2] == "Request from unsupported platform, client_id: https://example.com/app"
 
@@ -95,7 +95,7 @@ async def test_http_config_entry_selection(
     )
 
     caplog.clear()
-    response = await http_client_foo.get("/api/yandex_smart_home/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
+    response = await http_client_foo.get("/api/yandex_smart_home_fixed/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
     assert response.status == HTTPStatus.SERVICE_UNAVAILABLE
     assert caplog.messages[-2] == "Failed to find Yandex Smart Home integration for request from yandex (user User Foo)"
     assert issue_registry.async_get_issue(DOMAIN, f"missing_integration_yandex_{user_foo.id}") is not None
@@ -116,14 +116,14 @@ async def test_http_config_entry_selection(
     )
     entry_foo.add_to_hass(hass)
     await hass.config_entries.async_setup(entry_foo.entry_id)
-    response = await http_client_foo.get("/api/yandex_smart_home/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
+    response = await http_client_foo.get("/api/yandex_smart_home_fixed/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
     assert response.status == HTTPStatus.OK
     assert (await response.json())["payload"]["user_id"] == user_foo.id
     assert [d["id"] for d in (await response.json())["payload"]["devices"]] == ["light.kitchen"]
     assert issue_registry.async_get_issue(DOMAIN, f"missing_integration_yandex_{user_foo.id}") is None
 
     # fallback to another user config entry
-    response = await http_client_bar.get("/api/yandex_smart_home/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
+    response = await http_client_bar.get("/api/yandex_smart_home_fixed/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
     assert response.status == HTTPStatus.OK
     assert (await response.json())["payload"]["user_id"] == user_foo.id
 
@@ -145,11 +145,11 @@ async def test_http_config_entry_selection(
     await hass.config_entries.async_setup(entry_baz.entry_id)
 
     # two entry, strict selection
-    response = await http_client_bar.get("/api/yandex_smart_home/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
+    response = await http_client_bar.get("/api/yandex_smart_home_fixed/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
     assert response.status == HTTPStatus.SERVICE_UNAVAILABLE
     assert issue_registry.async_get_issue(DOMAIN, f"missing_integration_yandex_{user_bar.id}") is not None
 
-    response = await http_client_baz.get("/api/yandex_smart_home/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
+    response = await http_client_baz.get("/api/yandex_smart_home_fixed/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
     assert response.status == HTTPStatus.OK
     assert (await response.json())["payload"]["user_id"] == user_baz.id
     assert [d["id"] for d in (await response.json())["payload"]["devices"]] == ["sensor.outside_temp"]
@@ -177,7 +177,7 @@ async def test_http_config_entry_selection_multiplatform(
 
     caplog.clear()
     response = await http_client_yandex.get(
-        "/api/yandex_smart_home/v1.0/user/devices", headers={"X-Request-Id": REQ_ID}
+        "/api/yandex_smart_home_fixed/v1.0/user/devices", headers={"X-Request-Id": REQ_ID}
     )
     assert response.status == HTTPStatus.SERVICE_UNAVAILABLE
     assert (
@@ -186,7 +186,7 @@ async def test_http_config_entry_selection_multiplatform(
     assert issue_registry.async_get_issue(DOMAIN, f"missing_integration_yandex_{user_yandex.id}") is not None
 
     caplog.clear()
-    response = await http_client_vk.get("/api/yandex_smart_home/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
+    response = await http_client_vk.get("/api/yandex_smart_home_fixed/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
     assert response.status == HTTPStatus.SERVICE_UNAVAILABLE
     assert caplog.messages[-2] == "Failed to find Yandex Smart Home integration for request from vk (user User VK)"
     assert issue_registry.async_get_issue(DOMAIN, f"missing_integration_vk_{user_vk.id}") is not None
@@ -208,7 +208,7 @@ async def test_http_config_entry_selection_multiplatform(
     entry_yandex.add_to_hass(hass)
     await hass.config_entries.async_setup(entry_yandex.entry_id)
     response = await http_client_yandex.get(
-        "/api/yandex_smart_home/v1.0/user/devices", headers={"X-Request-Id": REQ_ID}
+        "/api/yandex_smart_home_fixed/v1.0/user/devices", headers={"X-Request-Id": REQ_ID}
     )
     assert response.status == HTTPStatus.OK
     assert (await response.json())["payload"]["user_id"] == user_yandex.id
@@ -230,7 +230,7 @@ async def test_http_config_entry_selection_multiplatform(
     )
     entry_vk.add_to_hass(hass)
     await hass.config_entries.async_setup(entry_vk.entry_id)
-    response = await http_client_vk.get("/api/yandex_smart_home/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
+    response = await http_client_vk.get("/api/yandex_smart_home_fixed/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
     assert response.status == HTTPStatus.OK
     assert (await response.json())["payload"]["user_id"] == user_vk.id
     assert [d["id"] for d in (await response.json())["payload"]["devices"]] == ["sensor.outside_temp"]
@@ -264,10 +264,10 @@ async def test_http_config_entry_no_skill(
     entry.add_to_hass(hass)
     await hass.config_entries.async_setup(entry.entry_id)
 
-    response = await http_client_foo.get("/api/yandex_smart_home/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
+    response = await http_client_foo.get("/api/yandex_smart_home_fixed/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
     assert response.status == HTTPStatus.OK
     assert (await response.json())["payload"]["user_id"] == user_foo.id
-    response = await http_client_bar.get("/api/yandex_smart_home/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
+    response = await http_client_bar.get("/api/yandex_smart_home_fixed/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
     assert response.status == HTTPStatus.OK
     assert (await response.json())["payload"]["user_id"] == user_bar.id
 
@@ -275,7 +275,7 @@ async def test_http_config_entry_no_skill(
 @pytest.mark.usefixtures("hass_platform_direct")
 async def test_http_user_unlink(hass_client: ClientSessionGenerator, hass_access_token_yandex: str) -> None:
     http_client = await hass_client(hass_access_token_yandex)
-    response = await http_client.post("/api/yandex_smart_home/v1.0/user/unlink", headers={"X-Request-Id": REQ_ID})
+    response = await http_client.post("/api/yandex_smart_home_fixed/v1.0/user/unlink", headers={"X-Request-Id": REQ_ID})
     assert response.status == HTTPStatus.OK
     assert await response.json() == {"request_id": REQ_ID}
 
@@ -287,7 +287,7 @@ async def test_http_user_devices(
     hass_admin_user: MockUser,
 ) -> None:
     http_client = await hass_client(hass_access_token_yandex)
-    response = await http_client.get("/api/yandex_smart_home/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
+    response = await http_client.get("/api/yandex_smart_home_fixed/v1.0/user/devices", headers={"X-Request-Id": REQ_ID})
 
     assert response.status == HTTPStatus.OK
     assert await response.json() == {
@@ -370,7 +370,7 @@ async def test_http_user_devices_query(
 ) -> None:
     http_client = await hass_client(hass_access_token_yandex)
     response = await http_client.post(
-        "/api/yandex_smart_home/v1.0/user/devices/query",
+        "/api/yandex_smart_home_fixed/v1.0/user/devices/query",
         json={"devices": [{"id": "sensor.outside_temp"}]},
         headers={"X-Request-Id": REQ_ID},
     )
@@ -390,7 +390,7 @@ async def test_http_user_devices_query(
     }
 
     response = await http_client.post(
-        "/api/yandex_smart_home/v1.0/user/devices/query",
+        "/api/yandex_smart_home_fixed/v1.0/user/devices/query",
         json={"devices": [{"id": "sensor.not_existed"}]},
         headers={"X-Request-Id": REQ_ID},
     )
@@ -435,7 +435,7 @@ async def test_http_user_devices_action(
         }
     }
     response = await http_client.post(
-        "/api/yandex_smart_home/v1.0/user/devices/action", json=payload, headers={"X-Request-Id": REQ_ID}
+        "/api/yandex_smart_home_fixed/v1.0/user/devices/action", json=payload, headers={"X-Request-Id": REQ_ID}
     )
     assert response.status == HTTPStatus.OK
     assert await response.json() == {

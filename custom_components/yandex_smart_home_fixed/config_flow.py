@@ -488,7 +488,7 @@ class ConfigFlowHandler(BaseFlowHandler, ConfigFlow, domain=DOMAIN):
             step_id="user",
             description_placeholders={
                 "docs_url": DOCS_URL,
-                "tg_chat_url": "https://t.me/yandex_smart_home",
+                "tg_chat_url": "https://t.me/yandex_smart_home_fixed",
             },
         )
 

@@ -12,9 +12,9 @@ from homeassistant.setup import async_setup_component
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry, load_fixture, patch_yaml_files
 
-from custom_components.yandex_smart_home import DOMAIN, YandexSmartHome
-from custom_components.yandex_smart_home.config_flow import ConfigFlowHandler
-from custom_components.yandex_smart_home.const import (
+from custom_components.yandex_smart_home_fixed import DOMAIN, YandexSmartHome
+from custom_components.yandex_smart_home_fixed.config_flow import ConfigFlowHandler
+from custom_components.yandex_smart_home_fixed.const import (
     CONF_CONNECTION_TYPE,
     CONF_FILTER,
     CONF_FILTER_SOURCE,
@@ -27,7 +27,7 @@ from custom_components.yandex_smart_home.const import (
 
 
 async def test_bad_config(hass: HomeAssistant) -> None:
-    with patch_yaml_files({YAML_CONFIG_FILE: "yandex_smart_home:\n  bad: true"}):
+    with patch_yaml_files({YAML_CONFIG_FILE: "yandex_smart_home_fixed:\n  bad: true"}):
         assert await async_integration_yaml_config(hass, DOMAIN) is None
 
 
@@ -246,7 +246,7 @@ async def test_valid_config(hass: HomeAssistant) -> None:
 async def test_empty_dict_config(hass: HomeAssistant) -> None:
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   settings:
   entity_config:
 """
@@ -268,7 +268,7 @@ async def test_reload_no_config_entry(hass: HomeAssistant, hass_admin_user: User
 
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     sensor.test:
       name: Test
@@ -299,7 +299,7 @@ async def test_reload_with_config_entry(
 
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     sensor.test:
       name: Test
@@ -322,7 +322,7 @@ yandex_smart_home:
 
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   invalid: true
 """
     }
@@ -368,7 +368,7 @@ async def test_setup_entry_filters(hass: HomeAssistant, hass_admin_user: User) -
         assert entry_data.should_expose("climate.test") is True
         assert entry_data.should_expose("climate.front_gate") is False
 
-    with patch_yaml_files({YAML_CONFIG_FILE: "yandex_smart_home:"}):
+    with patch_yaml_files({YAML_CONFIG_FILE: "yandex_smart_home_fixed:"}):
         await hass.services.async_call(
             DOMAIN, SERVICE_RELOAD, blocking=True, context=Context(user_id=hass_admin_user.id)
         )
@@ -382,7 +382,7 @@ async def test_setup_entry_filters(hass: HomeAssistant, hass_admin_user: User) -
     with patch_yaml_files(
         {
             YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   filter:
     include_domains:
       - light"""
@@ -590,7 +590,7 @@ async def test_migrate_entity_v5_single_notifier(
         options={"foo": "bar"},
     )
     entry.add_to_hass(hass)
-    with patch("custom_components.yandex_smart_home.entry_data.ConfigEntryData._async_setup_cloud_connection"):
+    with patch("custom_components.yandex_smart_home_fixed.entry_data.ConfigEntryData._async_setup_cloud_connection"):
         await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
 
@@ -631,7 +631,7 @@ async def test_migrate_entity_v5_several_notifiers(hass: HomeAssistant, connecti
     entry1.add_to_hass(hass)
     entry2 = MockConfigEntry(domain=DOMAIN, version=2, data=data, options=options)
     entry2.add_to_hass(hass)
-    with patch("custom_components.yandex_smart_home.entry_data.ConfigEntryData._async_setup_cloud_connection"):
+    with patch("custom_components.yandex_smart_home_fixed.entry_data.ConfigEntryData._async_setup_cloud_connection"):
         await hass.config_entries.async_setup(entry1.entry_id)
         await hass.config_entries.async_setup(entry2.entry_id)
     await hass.async_block_till_done()
@@ -707,7 +707,7 @@ async def test_migrate_entity_v5_title(
         options={"foo": "bar"},
     )
     entry.add_to_hass(hass)
-    with patch("custom_components.yandex_smart_home.entry_data.ConfigEntryData._async_setup_cloud_connection"):
+    with patch("custom_components.yandex_smart_home_fixed.entry_data.ConfigEntryData._async_setup_cloud_connection"):
         await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
 

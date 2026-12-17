@@ -1,4 +1,4 @@
-yandex_smart_home:
+yandex_smart_home_fixed:
   notifier:
     - oauth_token: AgAAAAAEEo2aYYR7m-CEyS7SEiUJjnKez3v3GZe
       skill_id: d38d4c39-5846-ba53-67acc27e08bc

@@ -16,9 +16,9 @@ from homeassistant.setup import async_setup_component
 import pytest
 from pytest_homeassistant_custom_component.typing import ClientSessionGenerator
 
-from custom_components.yandex_smart_home import DOMAIN, YandexSmartHome, handlers
-from custom_components.yandex_smart_home.config_flow import ConfigFlowHandler
-from custom_components.yandex_smart_home.const import (
+from custom_components.yandex_smart_home_fixed import DOMAIN, YandexSmartHome, handlers
+from custom_components.yandex_smart_home_fixed.config_flow import ConfigFlowHandler
+from custom_components.yandex_smart_home_fixed.const import (
     CONF_ADD_LABEL,
     CONF_CONNECTION_TYPE,
     CONF_FILTER,
@@ -28,7 +28,7 @@ from custom_components.yandex_smart_home.const import (
     ConnectionType,
     EntityFilterSource,
 )
-from custom_components.yandex_smart_home.helpers import RequestData, SmartHomePlatform
+from custom_components.yandex_smart_home_fixed.helpers import RequestData, SmartHomePlatform
 
 from . import REQ_ID, MockConfigEntry
 

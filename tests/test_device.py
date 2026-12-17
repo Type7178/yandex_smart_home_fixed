@@ -31,27 +31,27 @@ from homeassistant.helpers.template import Template
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_mock_service
 
-from custom_components.yandex_smart_home.capability_color import (
+from custom_components.yandex_smart_home_fixed.capability_color import (
     ColorSceneStateCapability,
     ColorSettingCapability,
     ColorTemperatureCapability,
     RGBColorCapability,
 )
-from custom_components.yandex_smart_home.capability_custom import (
+from custom_components.yandex_smart_home_fixed.capability_custom import (
     CustomModeCapability,
     CustomOnOffCapability,
     CustomRangeCapability,
     CustomToggleCapability,
 )
-from custom_components.yandex_smart_home.capability_mode import InputSourceCapability
-from custom_components.yandex_smart_home.capability_onoff import (
+from custom_components.yandex_smart_home_fixed.capability_mode import InputSourceCapability
+from custom_components.yandex_smart_home_fixed.capability_onoff import (
     OnOffCapabilityBasic,
     OnOffCapabilityButton,
     OnOffCapabilityMediaPlayer,
 )
-from custom_components.yandex_smart_home.capability_range import BrightnessCapability, VolumeCapability
-from custom_components.yandex_smart_home.capability_toggle import MuteCapability, StateToggleCapability
-from custom_components.yandex_smart_home.const import (
+from custom_components.yandex_smart_home_fixed.capability_range import BrightnessCapability, VolumeCapability
+from custom_components.yandex_smart_home_fixed.capability_toggle import MuteCapability, StateToggleCapability
+from custom_components.yandex_smart_home_fixed.const import (
     CONF_BACKLIGHT_ENTITY_ID,
     CONF_ENTITY_CUSTOM_CAPABILITY_STATE_ENTITY_ID,
     CONF_ENTITY_CUSTOM_MODE_SET_MODE,
@@ -69,21 +69,21 @@ from custom_components.yandex_smart_home.const import (
     CONF_ENTRY_ALIASES,
     DOMAIN,
 )
-from custom_components.yandex_smart_home.device import BacklightCapability, Device
-from custom_components.yandex_smart_home.helpers import APIError
-from custom_components.yandex_smart_home.property_custom import (
+from custom_components.yandex_smart_home_fixed.device import BacklightCapability, Device
+from custom_components.yandex_smart_home_fixed.helpers import APIError
+from custom_components.yandex_smart_home_fixed.property_custom import (
     ButtonPressCustomEventProperty,
     FoodLevelEventPlatformCustomProperty,
     VoltageCustomFloatProperty,
     get_custom_property,
 )
-from custom_components.yandex_smart_home.property_event import BatteryLevelStateEvent, OpenStateEventProperty
-from custom_components.yandex_smart_home.property_float import (
+from custom_components.yandex_smart_home_fixed.property_event import BatteryLevelStateEvent, OpenStateEventProperty
+from custom_components.yandex_smart_home_fixed.property_float import (
     BatteryLevelPercentageSensor,
     TemperatureSensor,
     VoltageSensor,
 )
-from custom_components.yandex_smart_home.schema import (
+from custom_components.yandex_smart_home_fixed.schema import (
     DeviceType,
     OnOffCapabilityInstance,
     OnOffCapabilityInstanceAction,
@@ -115,7 +115,7 @@ async def test_device_duplicate_capabilities(hass: HomeAssistant, entry_data: Mo
     device = Device(hass, entry_data, state.entity_id, state)
 
     with patch(
-        "custom_components.yandex_smart_home.device.STATE_CAPABILITIES_REGISTRY",
+        "custom_components.yandex_smart_home_fixed.device.STATE_CAPABILITIES_REGISTRY",
         [MockCapability, MockCapability2, MockCapability, MockCapability2],
     ):
         caps = device.get_capabilities()
@@ -303,7 +303,7 @@ async def test_device_duplicate_properties(hass: HomeAssistant, entry_data: Mock
     device = Device(hass, entry_data, state.entity_id, state)
 
     with patch(
-        "custom_components.yandex_smart_home.device.STATE_PROPERTIES_REGISTRY",
+        "custom_components.yandex_smart_home_fixed.device.STATE_PROPERTIES_REGISTRY",
         [MockProperty, MockPropertyBS, MockProperty, MockPropertyBS, MockPropertyBE],
     ):
         props = device.get_properties()
@@ -862,7 +862,7 @@ async def test_device_execute_exception(hass: HomeAssistant, entry_data: MockCon
     state = State("switch.test", STATE_ON)
     device = Device(hass, entry_data, state.entity_id, state)
     with (
-        patch("custom_components.yandex_smart_home.device.STATE_CAPABILITIES_REGISTRY", [MockOnOffCapability]),
+        patch("custom_components.yandex_smart_home_fixed.device.STATE_CAPABILITIES_REGISTRY", [MockOnOffCapability]),
         pytest.raises(APIError) as e,
     ):
         await device.execute(
@@ -879,7 +879,7 @@ async def test_device_execute_exception(hass: HomeAssistant, entry_data: MockCon
 
     device = Device(hass, entry_data, state.entity_id, state)
     with (
-        patch("custom_components.yandex_smart_home.device.STATE_CAPABILITIES_REGISTRY", [MockBrightnessCapability]),
+        patch("custom_components.yandex_smart_home_fixed.device.STATE_CAPABILITIES_REGISTRY", [MockBrightnessCapability]),
         pytest.raises(APIError) as e,
     ):
         await device.execute(

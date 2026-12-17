@@ -7,12 +7,12 @@ from homeassistant.const import STATE_ON, Platform
 from homeassistant.core import Context, HomeAssistant, State
 from homeassistant.setup import async_setup_component
 
-from custom_components.yandex_smart_home.capability import STATE_CAPABILITIES_REGISTRY, StateCapability
-from custom_components.yandex_smart_home.capability_custom import OnOffCapability
-from custom_components.yandex_smart_home.const import CONF_SLOW
-from custom_components.yandex_smart_home.device import Device
-from custom_components.yandex_smart_home.entry_data import ConfigEntryData
-from custom_components.yandex_smart_home.schema import (
+from custom_components.yandex_smart_home_fixed.capability import STATE_CAPABILITIES_REGISTRY, StateCapability
+from custom_components.yandex_smart_home_fixed.capability_custom import OnOffCapability
+from custom_components.yandex_smart_home_fixed.const import CONF_SLOW
+from custom_components.yandex_smart_home_fixed.device import Device
+from custom_components.yandex_smart_home_fixed.entry_data import ConfigEntryData
+from custom_components.yandex_smart_home_fixed.schema import (
     CapabilityInstance,
     CapabilityType,
     OnOffCapabilityInstance,

@@ -7,12 +7,12 @@ from homeassistant.const import MAJOR_VERSION, MINOR_VERSION, Platform
 from homeassistant.core import HomeAssistant, State
 from homeassistant.setup import async_setup_component
 
-from custom_components.yandex_smart_home.device import Device
-from custom_components.yandex_smart_home.entry_data import ConfigEntryData
-from custom_components.yandex_smart_home.property import STATE_PROPERTIES_REGISTRY, StateProperty
-from custom_components.yandex_smart_home.property_event import StateEventProperty
-from custom_components.yandex_smart_home.property_float import StateFloatProperty
-from custom_components.yandex_smart_home.schema import (
+from custom_components.yandex_smart_home_fixed.device import Device
+from custom_components.yandex_smart_home_fixed.entry_data import ConfigEntryData
+from custom_components.yandex_smart_home_fixed.property import STATE_PROPERTIES_REGISTRY, StateProperty
+from custom_components.yandex_smart_home_fixed.property_event import StateEventProperty
+from custom_components.yandex_smart_home_fixed.property_float import StateFloatProperty
+from custom_components.yandex_smart_home_fixed.schema import (
     EventPropertyInstance,
     FloatPropertyInstance,
     PropertyInstance,

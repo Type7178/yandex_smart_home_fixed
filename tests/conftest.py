@@ -1,4 +1,4 @@
-"""Global fixtures for yandex_smart_home integration."""
+"""Global fixtures for yandex_smart_home_fixed integration."""
 
 import asyncio
 from collections.abc import Generator
@@ -21,9 +21,9 @@ from pytest_homeassistant_custom_component.syrupy import HomeAssistantSnapshotEx
 from pytest_homeassistant_custom_component.typing import ClientSessionGenerator
 from syrupy import SnapshotAssertion
 
-from custom_components.yandex_smart_home import DOMAIN
-from custom_components.yandex_smart_home.config_flow import ConfigFlowHandler
-from custom_components.yandex_smart_home.const import (
+from custom_components.yandex_smart_home_fixed import DOMAIN
+from custom_components.yandex_smart_home_fixed.config_flow import ConfigFlowHandler
+from custom_components.yandex_smart_home_fixed.const import (
     CONF_CLOUD_INSTANCE,
     CONF_CLOUD_INSTANCE_CONNECTION_TOKEN,
     CONF_CLOUD_INSTANCE_ID,
@@ -35,7 +35,7 @@ from custom_components.yandex_smart_home.const import (
     ConnectionType,
     EntityFilterSource,
 )
-from custom_components.yandex_smart_home.helpers import SmartHomePlatform
+from custom_components.yandex_smart_home_fixed.helpers import SmartHomePlatform
 from tests import MockConfigEntryData, generate_entity_filter
 
 pytest_plugins = "pytest_homeassistant_custom_component"
@@ -48,7 +48,7 @@ def enable_custom_integrations(enable_custom_integrations: None) -> None:
 
 @pytest.fixture(autouse=True)
 def debug_logging() -> None:
-    logging.getLogger("custom_components.yandex_smart_home").setLevel(logging.DEBUG)
+    logging.getLogger("custom_components.yandex_smart_home_fixed").setLevel(logging.DEBUG)
 
 
 @pytest.fixture(name="skip_notifications", autouse=True)

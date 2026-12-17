@@ -16,14 +16,14 @@ from homeassistant.helpers.template import Template
 import pytest
 from pytest_homeassistant_custom_component.common import async_mock_service
 
-from custom_components.yandex_smart_home.capability_color import ColorSettingCapability
-from custom_components.yandex_smart_home.capability_custom import (
+from custom_components.yandex_smart_home_fixed.capability_color import ColorSettingCapability
+from custom_components.yandex_smart_home_fixed.capability_custom import (
     CustomCapability,
     CustomColorSceneCapability,
     CustomRangeCapability,
     get_custom_capability,
 )
-from custom_components.yandex_smart_home.const import (
+from custom_components.yandex_smart_home_fixed.const import (
     CONF_ENTITY_CUSTOM_CAPABILITY_STATE_ATTRIBUTE,
     CONF_ENTITY_CUSTOM_CAPABILITY_STATE_ENTITY_ID,
     CONF_ENTITY_CUSTOM_MODE_SET_MODE,
@@ -41,9 +41,9 @@ from custom_components.yandex_smart_home.const import (
     CONF_STATE_UNKNOWN,
     CONF_TURN_ON,
 )
-from custom_components.yandex_smart_home.device import Device
-from custom_components.yandex_smart_home.helpers import ActionNotAllowedError, APIError
-from custom_components.yandex_smart_home.schema import (
+from custom_components.yandex_smart_home_fixed.device import Device
+from custom_components.yandex_smart_home_fixed.helpers import ActionNotAllowedError, APIError
+from custom_components.yandex_smart_home_fixed.schema import (
     CapabilityType,
     ColorScene,
     ModeCapabilityInstance,

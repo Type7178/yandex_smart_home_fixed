@@ -15,8 +15,8 @@ import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
-from custom_components.yandex_smart_home import DOMAIN, YandexSmartHome
-from custom_components.yandex_smart_home.cloud import CloudManager
+from custom_components.yandex_smart_home_fixed import DOMAIN, YandexSmartHome
+from custom_components.yandex_smart_home_fixed.cloud import CloudManager
 
 
 class MockWSConnection:
@@ -94,7 +94,7 @@ def _get_manager(hass: HomeAssistant, config_entry: MockConfigEntry) -> CloudMan
 
 @pytest.fixture(name="mock_call_later")
 def mock_call_later_fixture() -> Generator[AsyncMock]:
-    with patch("custom_components.yandex_smart_home.cloud.async_call_later") as mock_call_later:
+    with patch("custom_components.yandex_smart_home_fixed.cloud.async_call_later") as mock_call_later:
         yield mock_call_later
 
 
@@ -108,18 +108,18 @@ async def test_cloud_connect(
 
     session = MockSession(aioclient_mock)
     with patch(
-        "custom_components.yandex_smart_home.cloud.CloudManager._try_reconnect", return_value=None
+        "custom_components.yandex_smart_home_fixed.cloud.CloudManager._try_reconnect", return_value=None
     ) as mock_reconnect:
         await async_setup_entry(hass, config_entry_cloud, session=session)
         mock_reconnect.assert_not_called()
         assert session.ws
         assert session.ws.headers["Authorization"] == "Bearer token-foo"
-        assert "yandex_smart_home/" in session.ws.headers["User-Agent"]
+        assert "yandex_smart_home_fixed/" in session.ws.headers["User-Agent"]
         await hass.config_entries.async_unload(config_entry_cloud.entry_id)
 
     with (
         patch(
-            "custom_components.yandex_smart_home.cloud.CloudManager._try_reconnect", return_value=None
+            "custom_components.yandex_smart_home_fixed.cloud.CloudManager._try_reconnect", return_value=None
         ) as mock_reconnect,
         patch.object(session, "ws_connect", side_effect=Exception()),
     ):
@@ -130,7 +130,7 @@ async def test_cloud_connect(
     caplog.clear()
     with (
         patch(
-            "custom_components.yandex_smart_home.cloud.CloudManager._try_reconnect", return_value=None
+            "custom_components.yandex_smart_home_fixed.cloud.CloudManager._try_reconnect", return_value=None
         ) as mock_reconnect,
         patch.object(session, "ws_connect", side_effect=TimeoutError()),
     ):
@@ -141,7 +141,7 @@ async def test_cloud_connect(
 
     session = MockSession(aioclient_mock, ws_close_code=1000)
     with patch(
-        "custom_components.yandex_smart_home.cloud.CloudManager._try_reconnect", return_value=None
+        "custom_components.yandex_smart_home_fixed.cloud.CloudManager._try_reconnect", return_value=None
     ) as mock_reconnect:
         await async_setup_entry(hass, config_entry_cloud, session=session)
         mock_reconnect.assert_called_once()
@@ -260,7 +260,7 @@ async def test_cloud_messages_invalid_format(
     requests = ["foo"]
     session = MockSession(aioclient_mock, msg=[WSMessage(type=WSMsgType.TEXT, extra=None, data=r) for r in requests])
     with patch(
-        "custom_components.yandex_smart_home.cloud.CloudManager._try_reconnect", return_value=None
+        "custom_components.yandex_smart_home_fixed.cloud.CloudManager._try_reconnect", return_value=None
     ) as mock_reconnect:
         await async_setup_entry(hass, config_entry_cloud, session=session)
         mock_reconnect.assert_called_once()
@@ -269,7 +269,7 @@ async def test_cloud_messages_invalid_format(
     requests = [json.dumps({"request_id": "req", "_action": "foo"})]
     session = MockSession(aioclient_mock, msg=[WSMessage(type=WSMsgType.TEXT, extra=None, data=r) for r in requests])
     with patch(
-        "custom_components.yandex_smart_home.cloud.CloudManager._try_reconnect", return_value=None
+        "custom_components.yandex_smart_home_fixed.cloud.CloudManager._try_reconnect", return_value=None
     ) as mock_reconnect:
         await async_setup_entry(hass, config_entry_cloud, session=session)
         mock_reconnect.assert_called_once()
@@ -282,7 +282,7 @@ async def test_cloud_messages_invalid_format(
     ]
     session = MockSession(aioclient_mock, msg=[WSMessage(type=WSMsgType.TEXT, extra=None, data=r) for r in requests])
     with patch(
-        "custom_components.yandex_smart_home.cloud.CloudManager._try_reconnect", return_value=None
+        "custom_components.yandex_smart_home_fixed.cloud.CloudManager._try_reconnect", return_value=None
     ) as mock_reconnect:
         await async_setup_entry(hass, config_entry_cloud, session=session)
         mock_reconnect.assert_not_called()

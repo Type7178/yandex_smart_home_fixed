@@ -8,7 +8,7 @@ from homeassistant.core import HomeAssistant, State
 from homeassistant.helpers.template import Template
 import pytest
 
-from custom_components.yandex_smart_home.const import (
+from custom_components.yandex_smart_home_fixed.const import (
     CONF_ENTITY_PROPERTY_ATTRIBUTE,
     CONF_ENTITY_PROPERTY_ENTITY,
     CONF_ENTITY_PROPERTY_TARGET_UNIT_OF_MEASUREMENT,
@@ -16,15 +16,15 @@ from custom_components.yandex_smart_home.const import (
     CONF_ENTITY_PROPERTY_UNIT_OF_MEASUREMENT,
     CONF_ENTITY_PROPERTY_VALUE_TEMPLATE,
 )
-from custom_components.yandex_smart_home.helpers import APIError, DictRegistry
-from custom_components.yandex_smart_home.property_custom import (
+from custom_components.yandex_smart_home_fixed.helpers import APIError, DictRegistry
+from custom_components.yandex_smart_home_fixed.property_custom import (
     EVENT_PLATFORM_PROPERTIES_REGISTRY,
     EVENT_PROPERTIES_REGISTRY,
     FLOAT_PROPERTIES_REGISTRY,
     get_custom_property,
     get_event_platform_custom_property_type,
 )
-from custom_components.yandex_smart_home.schema import (
+from custom_components.yandex_smart_home_fixed.schema import (
     EventPropertyInstance,
     FloatPropertyInstance,
     PropertyType,

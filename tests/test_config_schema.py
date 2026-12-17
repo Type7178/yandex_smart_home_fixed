@@ -4,14 +4,14 @@ from homeassistant.helpers.reload import async_integration_yaml_config
 import pytest
 from pytest_homeassistant_custom_component.common import patch_yaml_files
 
-from custom_components.yandex_smart_home import DOMAIN
-from custom_components.yandex_smart_home.const import DOCS_URL
+from custom_components.yandex_smart_home_fixed import DOMAIN
+from custom_components.yandex_smart_home_fixed.const import DOCS_URL
 
 
 async def test_invalid_property_type(hass: HomeAssistant, caplog: pytest.LogCaptureFixture) -> None:
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     sensor.test:
       properties:
@@ -32,7 +32,7 @@ yandex_smart_home:
 async def test_invalid_event_property_type(hass: HomeAssistant, caplog: pytest.LogCaptureFixture) -> None:
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     sensor.test:
       properties:
@@ -52,7 +52,7 @@ yandex_smart_home:
 async def test_invalid_float_property_type(hass: HomeAssistant, caplog: pytest.LogCaptureFixture) -> None:
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     sensor.test:
       properties:
@@ -74,7 +74,7 @@ async def test_invalid_property_target_unit_of_measurement(
 ) -> None:
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     sensor.test:
       properties:
@@ -94,7 +94,7 @@ yandex_smart_home:
     for type_prefix in ["", "float."]:
         files = {
             YAML_CONFIG_FILE: f"""
-    yandex_smart_home:
+    yandex_smart_home_fixed:
       entity_config:
         sensor.test:
           properties:
@@ -114,7 +114,7 @@ yandex_smart_home:
 
         files = {
             YAML_CONFIG_FILE: f"""
-    yandex_smart_home:
+    yandex_smart_home_fixed:
       entity_config:
         sensor.test:
           properties:
@@ -136,7 +136,7 @@ yandex_smart_home:
 async def test_invalid_property(hass: HomeAssistant, caplog: pytest.LogCaptureFixture) -> None:
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     media_player.test:
       properties:
@@ -151,7 +151,7 @@ yandex_smart_home:
 
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     media_player.test:
       properties:
@@ -167,7 +167,7 @@ yandex_smart_home:
 
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     media_player.test:
       properties:
@@ -186,7 +186,7 @@ yandex_smart_home:
 async def test_invalid_mode(hass: HomeAssistant, caplog: pytest.LogCaptureFixture) -> None:
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     sensor.test:
       modes:
@@ -206,7 +206,7 @@ yandex_smart_home:
 async def test_invalid_mode_instance(hass: HomeAssistant, caplog: pytest.LogCaptureFixture) -> None:
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     sensor.test:
       modes:
@@ -223,7 +223,7 @@ yandex_smart_home:
 async def test_invalid_event_instance(hass: HomeAssistant, caplog: pytest.LogCaptureFixture) -> None:
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     sensor.test:
       events:
@@ -241,7 +241,7 @@ yandex_smart_home:
 async def test_invalid_event_map(hass: HomeAssistant, caplog: pytest.LogCaptureFixture) -> None:
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     sensor.test:
       events:
@@ -262,7 +262,7 @@ yandex_smart_home:
 async def test_invalid_toggle_instance(hass: HomeAssistant, caplog: pytest.LogCaptureFixture) -> None:
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     sensor.test:
       custom_toggles:
@@ -280,7 +280,7 @@ yandex_smart_home:
 async def test_invalid_range_instance(hass: HomeAssistant, caplog: pytest.LogCaptureFixture) -> None:
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     sensor.test:
       custom_ranges:
@@ -298,7 +298,7 @@ yandex_smart_home:
 async def test_invalid_entity_feature(hass: HomeAssistant, caplog: pytest.LogCaptureFixture) -> None:
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     media_player.test:
       features:
@@ -313,7 +313,7 @@ yandex_smart_home:
 async def test_invalid_device_type(hass: HomeAssistant, caplog: pytest.LogCaptureFixture) -> None:
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     media_player.test:
       type: unsupported
@@ -327,7 +327,7 @@ yandex_smart_home:
 async def test_invalid_color_name(hass: HomeAssistant, caplog: pytest.LogCaptureFixture) -> None:
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   color_profile:
     test:
       invalid: [1, 2, 3]
@@ -344,7 +344,7 @@ yandex_smart_home:
 async def test_deprecated_device_type_fan(hass: HomeAssistant, caplog: pytest.LogCaptureFixture) -> None:
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     switch.foo:
       type: devices.types.fan
@@ -371,7 +371,7 @@ yandex_smart_home:
 async def test_color_value(hass: HomeAssistant) -> None:
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   color_profile:
     test:
       red: [255, 255, 0]
@@ -384,7 +384,7 @@ yandex_smart_home:
 
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   color_profile:
     test:
       red: 123456
@@ -397,7 +397,7 @@ yandex_smart_home:
 
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   color_profile:
     test:
       red: [1, 2]
@@ -420,7 +420,7 @@ async def test_invalid_custom_capability(
 ) -> None:
     files = {
         YAML_CONFIG_FILE: f"""
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     media_player.test:
       {key}:
@@ -435,7 +435,7 @@ yandex_smart_home:
 
     files = {
         YAML_CONFIG_FILE: f"""
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     media_player.test:
       {key}:
@@ -451,7 +451,7 @@ yandex_smart_home:
 
     files = {
         YAML_CONFIG_FILE: f"""
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     media_player.test:
       {key}:
@@ -470,7 +470,7 @@ yandex_smart_home:
 async def test_property_type_from_device_class(hass: HomeAssistant) -> None:
     files = {
         YAML_CONFIG_FILE: """
-yandex_smart_home:
+yandex_smart_home_fixed:
   entity_config:
     sensor.test:
       properties:

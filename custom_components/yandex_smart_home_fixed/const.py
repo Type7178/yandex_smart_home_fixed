@@ -2,7 +2,7 @@
 
 from enum import StrEnum
 
-DOMAIN = "yandex_smart_home"
+DOMAIN = "yandex_smart_home_fixed"
 DOCS_URL = "https://docs.yaha-cloud.ru/v1.1.x"
 
 CONF_SETTINGS = "settings"

@@ -30,11 +30,11 @@ import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
-from custom_components.yandex_smart_home import DOMAIN, YandexSmartHome
-from custom_components.yandex_smart_home.capability_custom import CustomOnOffCapability, get_custom_capability
-from custom_components.yandex_smart_home.capability_onoff import OnOffCapabilityBasic
-from custom_components.yandex_smart_home.config_flow import ConfigFlowHandler
-from custom_components.yandex_smart_home.const import (
+from custom_components.yandex_smart_home_fixed import DOMAIN, YandexSmartHome
+from custom_components.yandex_smart_home_fixed.capability_custom import CustomOnOffCapability, get_custom_capability
+from custom_components.yandex_smart_home_fixed.capability_onoff import OnOffCapabilityBasic
+from custom_components.yandex_smart_home_fixed.config_flow import ConfigFlowHandler
+from custom_components.yandex_smart_home_fixed.const import (
     CONF_CLOUD_INSTANCE,
     CONF_CLOUD_INSTANCE_CONNECTION_TOKEN,
     CONF_CLOUD_INSTANCE_ID,
@@ -52,15 +52,15 @@ from custom_components.yandex_smart_home.const import (
     CONF_USER_ID,
     ConnectionType,
 )
-from custom_components.yandex_smart_home.helpers import APIError, SmartHomePlatform
-from custom_components.yandex_smart_home.notifier import (
+from custom_components.yandex_smart_home_fixed.helpers import APIError, SmartHomePlatform
+from custom_components.yandex_smart_home_fixed.notifier import (
     CloudNotifier,
     Notifier,
     NotifierConfig,
     PendingStates,
     YandexDirectNotifier,
 )
-from custom_components.yandex_smart_home.property_custom import (
+from custom_components.yandex_smart_home_fixed.property_custom import (
     ButtonPressCustomEventProperty,
     ButtonPressEventPlatformCustomProperty,
     CO2LevelCustomFloatProperty,
@@ -68,8 +68,8 @@ from custom_components.yandex_smart_home.property_custom import (
     PressureCustomFloatProperty,
     get_custom_property,
 )
-from custom_components.yandex_smart_home.property_float import HumiditySensor, TemperatureSensor
-from custom_components.yandex_smart_home.schema import (
+from custom_components.yandex_smart_home_fixed.property_float import HumiditySensor, TemperatureSensor
+from custom_components.yandex_smart_home_fixed.schema import (
     CapabilityType,
     EventPropertyInstance,
     FloatPropertyInstance,
@@ -85,7 +85,7 @@ BASIC_CONFIG = NotifierConfig(user_id="bread", token="xyz", skill_id="a-b-c")
 
 @pytest.fixture(name="mock_call_later")
 def mock_call_later_fixture() -> Generator[AsyncMock]:
-    with patch("custom_components.yandex_smart_home.notifier.async_call_later") as mock_call_later:
+    with patch("custom_components.yandex_smart_home_fixed.notifier.async_call_later") as mock_call_later:
         yield mock_call_later
 
 
@@ -1116,7 +1116,7 @@ async def test_notifier_send_cloud(
     assert aioclient_mock.call_count == 1
     assert json.loads(aioclient_mock.mock_calls[0][2]._value) == {"ts": now, "payload": {"user_id": user_id}}
     assert aioclient_mock.mock_calls[0][3]["Authorization"] == f"Bearer {token}"
-    assert "yandex_smart_home/" in aioclient_mock.mock_calls[0][3]["User-Agent"]
+    assert "yandex_smart_home_fixed/" in aioclient_mock.mock_calls[0][3]["User-Agent"]
     aioclient_mock.clear_requests()
     caplog.clear()
 

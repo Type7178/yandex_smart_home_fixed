@@ -9,17 +9,17 @@ from homeassistant.core_config import async_process_ha_core_config
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.yandex_smart_home import DOMAIN, YandexSmartHome
-from custom_components.yandex_smart_home.capability_video import VideoStreamCapability
-from custom_components.yandex_smart_home.config_flow import ConfigFlowHandler
-from custom_components.yandex_smart_home.const import (
+from custom_components.yandex_smart_home_fixed import DOMAIN, YandexSmartHome
+from custom_components.yandex_smart_home_fixed.capability_video import VideoStreamCapability
+from custom_components.yandex_smart_home_fixed.config_flow import ConfigFlowHandler
+from custom_components.yandex_smart_home_fixed.const import (
     CONF_CLOUD_STREAM,
     CONF_CONNECTION_TYPE,
     CONF_SETTINGS,
     ConnectionType,
 )
-from custom_components.yandex_smart_home.helpers import APIError
-from custom_components.yandex_smart_home.schema import (
+from custom_components.yandex_smart_home_fixed.helpers import APIError
+from custom_components.yandex_smart_home_fixed.schema import (
     CapabilityType,
     GetStreamInstanceActionState,
     GetStreamInstanceActionStateValue,
@@ -118,13 +118,13 @@ async def test_capability_video_stream_request_stream(hass: HomeAssistant, entry
     cap = VideoStreamCapability(hass, entry_data, state.entity_id, state)
 
     with patch(
-        "custom_components.yandex_smart_home.capability_video.get_camera_from_entity_id",
+        "custom_components.yandex_smart_home_fixed.capability_video.get_camera_from_entity_id",
         return_value=MockCamera(),
     ):
         assert isinstance(await cap._async_request_stream(state.entity_id), MockStream)
 
     with patch(
-        "custom_components.yandex_smart_home.capability_video.get_camera_from_entity_id",
+        "custom_components.yandex_smart_home_fixed.capability_video.get_camera_from_entity_id",
         return_value=MockCameraUnsupported(),
     ):
         with pytest.raises(APIError) as e:
@@ -189,7 +189,7 @@ async def test_capability_video_stream_cloud(
     with (
         patch.object(cap, "_async_request_stream", return_value=stream),
         patch(
-            "custom_components.yandex_smart_home.cloud_stream.CloudStreamManager.async_start"
+            "custom_components.yandex_smart_home_fixed.cloud_stream.CloudStreamManager.async_start"
         ) as mock_start_cloud_stream,
     ):
         with pytest.raises(APIError) as e:

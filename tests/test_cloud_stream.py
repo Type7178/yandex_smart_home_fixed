@@ -13,7 +13,7 @@ import pytest
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 import yarl
 
-from custom_components.yandex_smart_home.cloud_stream import CloudStreamManager, WebRequest
+from custom_components.yandex_smart_home_fixed.cloud_stream import CloudStreamManager, WebRequest
 from tests.test_capability_video import MockStreamOutput
 
 
@@ -88,7 +88,7 @@ class MockStream(Stream):
 
 @pytest.fixture(autouse=True, name="mock_call_later")
 def mock_call_later_fixture() -> Generator[AsyncMock]:
-    with patch("custom_components.yandex_smart_home.cloud_stream.async_call_later") as mock_call_later:
+    with patch("custom_components.yandex_smart_home_fixed.cloud_stream.async_call_later") as mock_call_later:
         yield mock_call_later
 
 
@@ -99,7 +99,7 @@ async def test_cloud_stream_connect(hass: HomeAssistant, aioclient_mock: Aiohttp
 
     with (
         patch.object(hass.loop, "create_task") as mock_async_create_task,
-        patch("custom_components.yandex_smart_home.cloud_stream.WAIT_FOR_CONNECTION_TIMEOUT", 0.1),
+        patch("custom_components.yandex_smart_home_fixed.cloud_stream.WAIT_FOR_CONNECTION_TIMEOUT", 0.1),
     ):
         await cloud_stream.async_start()
         assert cloud_stream._ws is None
@@ -109,12 +109,12 @@ async def test_cloud_stream_connect(hass: HomeAssistant, aioclient_mock: Aiohttp
 
     with (
         patch.object(cloud_stream, "_async_connect"),
-        patch("custom_components.yandex_smart_home.cloud_stream.WAIT_FOR_CONNECTION_TIMEOUT", 0.1),
+        patch("custom_components.yandex_smart_home_fixed.cloud_stream.WAIT_FOR_CONNECTION_TIMEOUT", 0.1),
         pytest.raises(TimeoutError),
     ):
         await cloud_stream.async_start()
 
-    with patch("custom_components.yandex_smart_home.cloud_stream.WAIT_FOR_CONNECTION_TIMEOUT", 1):
+    with patch("custom_components.yandex_smart_home_fixed.cloud_stream.WAIT_FOR_CONNECTION_TIMEOUT", 1):
         await cloud_stream.async_start()
         assert cloud_stream._connected.is_set()
 
@@ -156,7 +156,7 @@ async def test_cloud_stream_try_reconnect(
     cloud_stream._running_stream_id = "foo"
 
     caplog.clear()
-    with patch("custom_components.yandex_smart_home.cloud_stream.async_call_later") as mock_reconnect:
+    with patch("custom_components.yandex_smart_home_fixed.cloud_stream.async_call_later") as mock_reconnect:
         await cloud_stream._async_connect()
         mock_reconnect.assert_called_once()
         assert caplog.messages[-1] == "Trying to reconnect in 2 seconds"

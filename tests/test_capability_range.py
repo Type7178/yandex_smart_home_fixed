@@ -38,14 +38,14 @@ from homeassistant.core import Context, HomeAssistant, State
 import pytest
 from pytest_homeassistant_custom_component.common import async_mock_service
 
-from custom_components.yandex_smart_home.capability_range import (
+from custom_components.yandex_smart_home_fixed.capability_range import (
     ClimateTargetTemperatureCapability,
     ClimateTargetTemperatureHighCapability,
     ClimateTargetTemperatureLowCapability,
     RangeCapability,
     StateRangeCapability,
 )
-from custom_components.yandex_smart_home.const import (
+from custom_components.yandex_smart_home_fixed.const import (
     ATTR_TARGET_HUMIDITY,
     CONF_ENTITY_RANGE,
     CONF_ENTITY_RANGE_MAX,
@@ -55,8 +55,8 @@ from custom_components.yandex_smart_home.const import (
     DOMAIN_XIAOMI_AIRPURIFIER,
     SERVICE_FAN_SET_TARGET_HUMIDITY,
 )
-from custom_components.yandex_smart_home.helpers import APIError
-from custom_components.yandex_smart_home.schema import (
+from custom_components.yandex_smart_home_fixed.helpers import APIError
+from custom_components.yandex_smart_home_fixed.schema import (
     CapabilityType,
     RangeCapabilityInstance,
     RangeCapabilityInstanceActionState,

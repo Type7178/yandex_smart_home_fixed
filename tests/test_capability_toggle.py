@@ -25,8 +25,8 @@ from homeassistant.const import (
 from homeassistant.core import Context, HomeAssistant, State
 from pytest_homeassistant_custom_component.common import async_mock_service
 
-from custom_components.yandex_smart_home.capability_toggle import ToggleCapability
-from custom_components.yandex_smart_home.schema import (
+from custom_components.yandex_smart_home_fixed.capability_toggle import ToggleCapability
+from custom_components.yandex_smart_home_fixed.schema import (
     CapabilityType,
     ToggleCapabilityInstance,
     ToggleCapabilityInstanceActionState,

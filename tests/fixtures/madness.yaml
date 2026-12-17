@@ -33,7 +33,7 @@ input_number:
     max: 100
     step: 1.5
 
-yandex_smart_home:
+yandex_smart_home_fixed:
   filter:
     include_entities:
       - light.office_rgbw_lights

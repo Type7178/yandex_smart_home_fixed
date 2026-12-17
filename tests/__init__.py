@@ -1,4 +1,4 @@
-"""Tests for yandex_smart_home integration."""
+"""Tests for yandex_smart_home_fixed integration."""
 
 from collections.abc import Callable
 from typing import Any, override
@@ -11,10 +11,10 @@ from homeassistant.helpers.storage import Store
 from homeassistant.helpers.typing import ConfigType
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.yandex_smart_home import CONF_FILTER_SOURCE, DOMAIN, EntityFilterSource
-from custom_components.yandex_smart_home.config_flow import ConfigFlowHandler
-from custom_components.yandex_smart_home.entry_data import ConfigEntryData
-from custom_components.yandex_smart_home.helpers import STORE_CACHE_ATTRS, CacheStore
+from custom_components.yandex_smart_home_fixed import CONF_FILTER_SOURCE, DOMAIN, EntityFilterSource
+from custom_components.yandex_smart_home_fixed.config_flow import ConfigFlowHandler
+from custom_components.yandex_smart_home_fixed.entry_data import ConfigEntryData
+from custom_components.yandex_smart_home_fixed.helpers import STORE_CACHE_ATTRS, CacheStore
 
 
 class MockConfigEntryData(ConfigEntryData):

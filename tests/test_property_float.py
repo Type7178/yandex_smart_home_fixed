@@ -31,9 +31,9 @@ from homeassistant.const import (
 from homeassistant.core import HomeAssistant, State
 import pytest
 
-from custom_components.yandex_smart_home.property_float import PropertyType
-from custom_components.yandex_smart_home.schema import FloatPropertyInstance
-from custom_components.yandex_smart_home.unit_conversion import UnitOfPressure
+from custom_components.yandex_smart_home_fixed.property_float import PropertyType
+from custom_components.yandex_smart_home_fixed.schema import FloatPropertyInstance
+from custom_components.yandex_smart_home_fixed.unit_conversion import UnitOfPressure
 from tests import MockConfigEntryData
 
 from .test_property import assert_no_properties, get_exact_one_property

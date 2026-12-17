@@ -11,8 +11,8 @@ from homeassistant.core import Context, HomeAssistant, State
 import pytest
 from pytest_homeassistant_custom_component.common import async_mock_service
 
-from custom_components.yandex_smart_home.capability import STATE_CAPABILITIES_REGISTRY
-from custom_components.yandex_smart_home.capability_mode import (
+from custom_components.yandex_smart_home_fixed.capability import STATE_CAPABILITIES_REGISTRY
+from custom_components.yandex_smart_home_fixed.capability_mode import (
     FanSpeedCapabilityFanViaPercentage,
     FanSpeedCapabilityFanViaPreset,
     HVSwingCapability,
@@ -20,9 +20,9 @@ from custom_components.yandex_smart_home.capability_mode import (
     StateModeCapability,
     SwingCapability,
 )
-from custom_components.yandex_smart_home.const import CONF_ENTITY_MODE_MAP, DOCS_URL
-from custom_components.yandex_smart_home.helpers import APIError
-from custom_components.yandex_smart_home.schema import (
+from custom_components.yandex_smart_home_fixed.const import CONF_ENTITY_MODE_MAP, DOCS_URL
+from custom_components.yandex_smart_home_fixed.helpers import APIError
+from custom_components.yandex_smart_home_fixed.schema import (
     CapabilityType,
     ModeCapabilityInstance,
     ModeCapabilityInstanceActionState,
